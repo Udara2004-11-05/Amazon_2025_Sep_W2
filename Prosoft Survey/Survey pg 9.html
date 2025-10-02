@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 9</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      font-size: 18px;
+    }
+    h1 { color: #007BFF; font-size: 32px; margin-bottom: 10px; text-align: center; }
+    h2 { color: #007BFF; font-size: 24px; margin-top: 0; font-weight: normal; text-align: center; }
+
+    .images-container {
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+    .images-container img {
+      width: 45%;
+      margin: 10px;
+      border-radius: 10px;
+    }
+
+    .question {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .options {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+    .options label {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+
+<!-- Images -->
+<div class="images-container">
+  <img src="D:/Web App for Surveys/Images/Image_13.jpg" alt="Survey Image 1">
+</div>
+
+<!-- Q13: Types of products purchased -->
+<div class="question">13. During the campaign, what types of products did you purchase from the special shown above? (MA)</div>
+<div class="options" id="q13-options">
+  <label><input type="checkbox" name="productsPurchased13" value="Asian corner"> Asian corner</label>
+  <label><input type="checkbox" name="productsPurchased13" value="Global inspired"> Global inspired</label>
+  <label><input type="checkbox" name="productsPurchased13" value="Frozen favorites"> Frozen favorites</label>
+  <label><input type="checkbox" name="productsPurchased13" value="Cheese range"> Cheese range</label>
+  <label><input type="checkbox" name="productsPurchased13" value="None of them"> None of them</label>
+</div>
+
+<!-- Q14: Satisfaction with products -->
+<div id="q14-container">
+  <div class="question">14. On a scale of 1 to 5, how satisfied were you with the products you bought from the campaign? [SA]</div>
+  <div class="options">
+    <label><input type="radio" name="satisfaction14" value="Not at all satisfied"> Not at all satisfied</label>
+    <label><input type="radio" name="satisfaction14" value="Not satisfied"> Not satisfied</label>
+    <label><input type="radio" name="satisfaction14" value="Neutral"> Neutral</label>
+    <label><input type="radio" name="satisfaction14" value="Satisfied"> Satisfied</label>
+    <label><input type="radio" name="satisfaction14" value="Very satisfied"> Very satisfied</label>
+  </div>
+</div>
+
+<!-- Q15: Overall campaign attractiveness -->
+<div class="question">15. How attractive did you find the Keells World Flavourites Campaign overall? [SA]</div>
+<div class="options">
+  <label><input type="radio" name="attractiveness15" value="Not at all attractive"> Not at all attractive</label>
+  <label><input type="radio" name="attractiveness15" value="Not attractive"> Not attractive</label>
+  <label><input type="radio" name="attractiveness15" value="Neutral"> Neutral</label>
+  <label><input type="radio" name="attractiveness15" value="Attractive"> Attractive</label>
+  <label><input type="radio" name="attractiveness15" value="Very attractive"> Very attractive</label>
+</div>
+
+<!-- Q16: Encouraged to try new cuisines/products -->
+<div class="question">16. Did the campaign encourage you to try new cuisines or products from other countries? [SA]</div>
+<div class="options">
+  <label><input type="radio" name="encourage16" value="Yes"> Yes</label>
+  <label><input type="radio" name="encourage16" value="No"> No</label>
+</div>
+
+<button id="nextButton">Next</button>
+
+<script>
+  const checkboxes = document.querySelectorAll('input[name="productsPurchased13"]');
+  const q14Container = document.getElementById('q14-container');
+
+  // Q13 checkbox logic: None of them exclusive & show/hide Q14
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const noneOption = document.querySelector('input[value="None of them"]');
+      // If "None of them" selected, uncheck others
+      if (cb.value === "None of them" && cb.checked) {
+        checkboxes.forEach(c => { if (c.value !== "None of them") c.checked = false; });
+      } else if (cb.value !== "None of them" && cb.checked) {
+        noneOption.checked = false;
+      }
+
+      // Show Q14 only if "None of them" is NOT selected
+      q14Container.style.display = noneOption.checked ? 'none' : 'block';
+    });
+  });
+
+  document.getElementById("nextButton").addEventListener("click", function() {
+    // Validate Q13
+    const checked13 = document.querySelectorAll('input[name="productsPurchased13"]:checked');
+    if (checked13.length === 0) {
+      alert("Please select at least one option for question 13.");
+      return;
+    }
+
+    // Validate Q14 only if visible
+    if (q14Container.style.display !== 'none') {
+      const checked14 = document.querySelector('input[name="satisfaction14"]:checked');
+      if (!checked14) {
+        alert("Please answer question 14 before proceeding.");
+        return;
+      }
+    }
+
+    // Validate Q15
+    const checked15 = document.querySelector('input[name="attractiveness15"]:checked');
+    if (!checked15) {
+      alert("Please answer question 15 before proceeding.");
+      return;
+    }
+
+    // Validate Q16
+    const checked16 = document.querySelector('input[name="encourage16"]:checked');
+    if (!checked16) {
+      alert("Please answer question 16 before proceeding.");
+      return;
+    }
+
+    // Move to next page (Page 10)
+    window.location.href = "file:///D:/Web%20App%20for%20Surveys/Survey%20pg%2010.html";
+  });
+</script>
+
+</body>
+</html>

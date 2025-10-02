@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 6</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      font-size: 18px;
+    }
+    h1 { color: #007BFF; font-size: 32px; margin-bottom: 10px; text-align: center; }
+    h2 { color: #007BFF; font-size: 24px; margin-top: 0; font-weight: normal; text-align: center; }
+
+    .video-container {
+      text-align: center;
+      margin-top: 50px;
+    }
+    video {
+      width: 50%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+
+    .question {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 30px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .options {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+    .options label {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+
+<div class="video-container">
+  <video controls autoplay muted>
+    <source src="D:\Web App for Surveys\Videos/Video_2.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <p>Watch this video before answering the next questions.</p>
+</div>
+
+<!-- Q7: Have you seen this video? -->
+<div class="question">7. Have you seen this video? [SA]</div>
+<div class="options">
+  <label><input type="radio" name="seenVideo7" value="Yes"> Yes</label>
+  <label><input type="radio" name="seenVideo7" value="No"> No</label>
+</div>
+
+<!-- Q8: How would you rate the clarity and attractiveness of this video? (shown only if Q7 = Yes) -->
+<div id="q8-container" style="display:none;">
+  <div class="question">8. How would you rate the clarity and attractiveness of this video? [SA]</div>
+  <div class="options">
+    <label><input type="radio" name="videoRating8" value="Very poor"> Very poor</label>
+    <label><input type="radio" name="videoRating8" value="Poor"> Poor</label>
+    <label><input type="radio" name="videoRating8" value="Neutral"> Neutral</label>
+    <label><input type="radio" name="videoRating8" value="Good"> Good</label>
+    <label><input type="radio" name="videoRating8" value="Excellent"> Excellent</label>
+  </div>
+</div>
+
+<button id="nextButton">Next</button>
+
+<script>
+  const seenVideoRadios = document.querySelectorAll('input[name="seenVideo7"]');
+  const q8Container = document.getElementById("q8-container");
+
+  // Show Q8 only if Q7 = Yes
+  seenVideoRadios.forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.value === "Yes") {
+        q8Container.style.display = "block";
+      } else {
+        q8Container.style.display = "none";
+      }
+    });
+  });
+
+  document.getElementById("nextButton").addEventListener("click", function() {
+    const seenVideo = document.querySelector('input[name="seenVideo7"]:checked');
+    if (!seenVideo) {
+      alert("Please answer question 7 before proceeding.");
+      return;
+    }
+
+    // If Q7 = Yes, validate Q8
+    if (seenVideo.value === "Yes") {
+      const videoRating = document.querySelector('input[name="videoRating8"]:checked');
+      if (!videoRating) {
+        alert("Please answer question 8 before proceeding.");
+        return;
+      }
+    }
+
+    // If Q7 = No, Q8 skipped automatically
+    window.location.href = "file:///D:/Web%20App%20for%20Surveys/Survey%20pg%207.html";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 10</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      font-size: 18px;
+    }
+    h1 { color: #007BFF; font-size: 32px; margin-bottom: 10px; text-align: center; }
+    h2 { color: #007BFF; font-size: 24px; margin-top: 0; font-weight: normal; text-align: center; }
+
+    .question {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      font-size: 18px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    textarea { height: 120px; resize: vertical; }
+
+    .options label {
+      display: inline-block;
+      margin-right: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+
+<!-- Q17: Open-ended -->
+<div class="question">17. What types of world cuisines or international products would you like Keells to feature more in the future?</div>
+<textarea name="futureCuisines" placeholder="Type your answer here..."></textarea>
+
+<!-- Q18: Likelihood to recommend -->
+<div class="question">18. Overall, how likely are you to recommend Keells to others?</div>
+<div class="options">
+  <label><input type="radio" name="recommend" value="1"> 1 – Not at all recommend</label>
+  <label><input type="radio" name="recommend" value="2"> 2</label>
+  <label><input type="radio" name="recommend" value="3"> 3</label>
+  <label><input type="radio" name="recommend" value="4"> 4</label>
+  <label><input type="radio" name="recommend" value="5"> 5</label>
+  <label><input type="radio" name="recommend" value="6"> 6</label>
+  <label><input type="radio" name="recommend" value="7"> 7</label>
+  <label><input type="radio" name="recommend" value="8"> 8</label>
+  <label><input type="radio" name="recommend" value="9"> 9</label>
+  <label><input type="radio" name="recommend" value="10"> 10 – Recommend</label>
+  <label><input type="radio" name="recommend" value="11"> 11 – Highly recommend</label>
+</div>
+
+<!-- Q19: Reload Type -->
+<div class="question">19. Reload Type [SA]</div>
+<div class="options">
+  <label><input type="radio" name="reloadType" value="Reload"> Reload</label>
+  <label><input type="radio" name="reloadType" value="Bill Payment"> Bill Payment</label>
+</div>
+
+<!-- Q20: Phone Number -->
+<div class="question">20. Enter your phone number (for Reload/ Incentive Payment)</div>
+<input type="text" name="phone" placeholder="Enter 10-digit phone number" maxlength="10">
+
+<button id="nextButton">Next</button>
+
+<script>
+  document.getElementById("nextButton").addEventListener("click", function() {
+    const answer17 = document.querySelector('textarea[name="futureCuisines"]').value.trim();
+    const answer18 = document.querySelector('input[name="recommend"]:checked')?.value;
+    const answer19 = document.querySelector('input[name="reloadType"]:checked')?.value;
+    const phone = document.querySelector('input[name="phone"]').value.trim();
+
+    if (!answer17) {
+      alert("Please provide your answer for question 17 before proceeding.");
+      return;
+    }
+    if (!answer18) {
+      alert("Please select your answer for question 18 before proceeding.");
+      return;
+    }
+    if (!answer19) {
+      alert("Please select your answer for question 19 before proceeding.");
+      return;
+    }
+    if (!phone || !/^\d{10}$/.test(phone)) {
+      alert("Please enter a valid 10-digit phone number for question 20.");
+      return;
+    }
+
+    // Proceed to next page
+    window.location.href = "file:///D:/Web%20App%20for%20Surveys/Survey%20pg%2011.html";
+  });
+</script>
+
+</body>
+</html>

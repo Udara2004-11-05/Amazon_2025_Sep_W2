@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 4</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      font-size: 18px;
+    }
+    h1 { color: #007BFF; font-size: 32px; margin-bottom: 10px; text-align: center; }
+    h2 { color: #007BFF; font-size: 24px; margin-top: 0; font-weight: normal; text-align: center; }
+    h3 { color: #007BFF; font-size: 22px; margin-top: 20px; text-align: center; }
+
+    .row { display: flex; justify-content: space-between; margin-top: 30px; align-items: flex-start; }
+    .column { width: 45%; }
+    .images-container { margin-bottom: 20px; text-align: center; }
+
+    .left-column img, .right-column img { border-radius: 10px; display: block; margin: 0 auto 10px auto; }
+    .e-row, .g-row { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+    .e-row img { width: 45%; }
+    .e-caption, .g-caption { text-align: center; font-size: 16px; font-weight: bold; color: black; margin-top: 5px; }
+    .g-row img { width: 22%; border-radius: 10px; }
+    .right-column { display: flex; flex-direction: column; align-items: center; }
+
+    .question { font-size: 20px; font-weight: bold; margin-top: 30px; margin-bottom: 10px; text-align: left; }
+    .options { margin-left: 20px; margin-bottom: 20px; }
+    .options label { font-size: 18px; display: block; margin-bottom: 5px; }
+
+    button { margin-top: 25px; padding: 15px; background: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 20px; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+<h3>Section 1.2: Campaign Communication Recall</h3>
+
+<div class="row">
+  <div class="column left-column">
+    <div class="images-container">
+      <img src="D:/Web App for Surveys/Images/Image_1.jpg" alt="A – Shelf Ears">
+      <p>A – Shelf Ears</p>
+    </div>
+    <div class="images-container">
+      <img src="D:\Web App for Surveys\Images/Image_4.jpg" alt="C – Headers">
+      <p>C – Headers</p>
+    </div>
+    <div class="images-container">
+      <div class="e-row">
+        <img src="D:\Web App for Surveys\Images/Image_7.jpg" alt="E – Cut out and Passport">
+        <img src="D:\Web App for Surveys\Images/Image_8.jpg" alt="E – Cut out and Passport">
+      </div>
+      <div class="e-caption">E – Cut out and Passport</div>
+    </div>
+    <div class="images-container">
+      <div class="g-row">
+        <img src="D:/Web App for Surveys/Images/Image_9.jpg" alt="G – FB Posts">
+        <img src="D:/Web App for Surveys/Images/Image_10.jpg" alt="G – FB Posts">
+        <img src="D:/Web App for Surveys/Images/Image_11.jpg" alt="G – FB Posts">
+        <img src="D:/Web App for Surveys/Images/Image_12.jpg" alt="G – FB Posts">
+      </div>
+      <div class="g-caption">G – FB Posts</div>
+    </div>
+  </div>
+
+  <div class="column right-column">
+    <div class="images-container">
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <img src="D:/Web App for Surveys/Images/Image_2.jpg" alt="B – Tuk Tuk" style="width:45%;">
+        <img src="D:/Web App for Surveys/Images/Image_3.jpg" alt="B – Tuk Tuk" style="width:45%;">
+      </div>
+      <p>B – Tuk Tuk</p>
+    </div>
+    <div class="images-container">
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <img src="D:/Web App for Surveys/Images/Image_5.jpg" alt="D – Danglers" style="width:45%;">
+        <img src="D:/Web App for Surveys/Images/Image_6.jpg" alt="D – Danglers" style="width:45%;">
+      </div>
+      <p>D – Danglers</p>
+    </div>
+  </div>
+</div>
+
+<!-- RQ3 -->
+<div class="question">3. Which of the following campaign materials did you notice? [MA]</div>
+<div class="options">
+  <label><input type="checkbox" name="campaign" value="A"> A</label>
+  <label><input type="checkbox" name="campaign" value="B"> B</label>
+  <label><input type="checkbox" name="campaign" value="C"> C</label>
+  <label><input type="checkbox" name="campaign" value="D"> D</label>
+  <label><input type="checkbox" name="campaign" value="E"> E</label>
+  <label><input type="checkbox" name="campaign" value="F"> F</label>
+  <label><input type="checkbox" name="campaign" value="None"> None</label>
+</div>
+
+<!-- RQ4: Hidden initially, shows if NOT 'None' -->
+<div id="rq4-container" style="display:none;">
+  <div class="question">4. How would you rate the clarity and attractiveness of these campaign materials?</div>
+  <div class="options">
+    <label><input type="radio" name="clarity" value="Very poor"> Very poor</label>
+    <label><input type="radio" name="clarity" value="Poor"> Poor</label>
+    <label><input type="radio" name="clarity" value="Neutral"> Neutral</label>
+    <label><input type="radio" name="clarity" value="Good"> Good</label>
+    <label><input type="radio" name="clarity" value="Excellent"> Excellent</label>
+  </div>
+</div>
+
+<button id="nextButton">Next</button>
+
+<script>
+  const campaignCheckboxes = document.getElementsByName("campaign");
+  const rq4Container = document.getElementById("rq4-container");
+
+  function updateRQ4Visibility() {
+    const selectedValues = Array.from(campaignCheckboxes)
+      .filter(c => c.checked)
+      .map(c => c.value);
+
+    if (selectedValues.includes("None")) {
+      // If None selected, hide Q4 and auto-skip on Next
+      rq4Container.style.display = "none";
+    } else if (selectedValues.length > 0) {
+      // Show Q4 if A–F selected
+      rq4Container.style.display = "block";
+    } else {
+      rq4Container.style.display = "none";
+    }
+  }
+
+  for (const cb of campaignCheckboxes) {
+    cb.addEventListener("change", updateRQ4Visibility);
+  }
+
+  document.getElementById("nextButton").addEventListener("click", function() {
+    const selectedValues = Array.from(campaignCheckboxes)
+      .filter(c => c.checked)
+      .map(c => c.value);
+
+    // If None selected → skip Q4 → go to Page 5
+    if (selectedValues.includes("None")) {
+      window.location.href = "file:///D:/Web%20App%20for%20Surveys/Survey%20pg%205.html";
+      return;
+    }
+
+    // If A–F selected → must answer Q4
+    if (rq4Container.style.display === "block") {
+      const radios = document.getElementsByName("clarity");
+      let selected = "";
+      for (const r of radios) { if (r.checked) { selected = r.value; break; } }
+      if (!selected) { alert("Please select an option for question 4 before proceeding."); return; }
+    }
+
+    // Go to next page
+    window.location.href = "file:///D:/Web%20App%20for%20Surveys/Survey%20pg%205.html";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prosoft Operations Survey - Page 8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      font-size: 18px;
+    }
+    h1 { color: #007BFF; font-size: 32px; margin-bottom: 10px; text-align: center; }
+    h2 { color: #007BFF; font-size: 24px; margin-top: 0; font-weight: normal; text-align: center; }
+    .question {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 50px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    .options {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+    .options label {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    button {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+<h1>Prosoft Operations Solutions</h1>
+<h2>Amazon September Wave 2</h2>
+
+<!-- Q11 -->
+<div class="question">11. How clear was the campaign theme and product display (different cuisines/countries featured)? [SA]</div>
+<div class="options">
+  <label><input type="radio" name="campaignClarity11" value="Not at all clear"> Not at all clear</label>
+  <label><input type="radio" name="campaignClarity11" value="Not clear"> Not clear</label>
+  <label><input type="radio" name="campaignClarity11" value="Neutral"> Neutral</label>
+  <label><input type="radio" name="campaignClarity11" value="Clear"> Clear</label>
+  <label><input type="radio" name="campaignClarity11" value="Very clear"> Very clear</label>
+</div>
+
+<!-- Q12 -->
+<div class="question">12. Which part of the campaign influenced you the most? (Select top 2) [MA]</div>
+<div class="options" id="q12-options">
+  <label><input type="checkbox" name="campaignInfluence12" value="Unique international products"> Unique international products (e.g., ramen, sauces, snacks)</label>
+  <label><input type="checkbox" name="campaignInfluence12" value="Attractive displays/posters"> Attractive displays/posters</label>
+  <label><input type="checkbox" name="campaignInfluence12" value="Recommendations from staff"> Recommendations from staff</label>
+  <label><input type="checkbox" name="campaignInfluence12" value="Country-themed sections"> Country-themed sections</label>
+  <label><input type="checkbox" name="campaignInfluence12" value="Promotions/discounts"> Promotions/discounts</label>
+  <label><input type="checkbox" name="campaignInfluence12" value="Other"> Other</label>
+</div>
+
+<button id="nextButton">Next</button>
+
+<script>
+  // Limit Q12 to max 2 selections
+  const q12Checkboxes = document.querySelectorAll('input[name="campaignInfluence12"]');
+  q12Checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = document.querySelectorAll('input[name="campaignInfluence12"]:checked');
+      if (checked.length > 2) {
+        cb.checked = false;
+        alert("You can select a maximum of 2 options.");
+      }
+    });
+  });
+
+  // Next button click
+  document.getElementById("nextButton").addEventListener("click", function() {
+    const answer11 = document.querySelector('input[name="campaignClarity11"]:checked');
+    if(!answer11){
+      alert("Please answer question 11 before proceeding.");
+      return;
+    }
+
+    const checkedQ12 = document.querySelectorAll('input[name="campaignInfluence12"]:checked');
+    if(checkedQ12.length === 0){
+      alert("Please select at least one option for question 12.");
+      return;
+    }
+
+    // Save answers to localStorage
+    localStorage.setItem("Q11", answer11.value);
+    let q12answers = [];
+    checkedQ12.forEach(cb => q12answers.push(cb.value));
+    localStorage.setItem("Q12", JSON.stringify(q12answers));
+
+    // Go to next page (Page 9)
+    window.location.href = "Survey pg 9.html";
+  });
+</script>
+
+</body>
+</html>
